@@ -41,20 +41,20 @@ requirements:
     - texinfo
   host:
     - sqlite
-    # hep-forge's single `hepmc` package spans both HepMC2 and HepMC3 --
-    # Sherpa 2.2.x needs the classic HepMC/ headers (2.06.11), not
-    # HepMC3's HepMC3/ layout, so pin the line explicitly or the solver
-    # picks the newer default (3.3.1).
+    # Sherpa 2.2.x needs the classic HepMC/ headers (HepMC2), not HepMC3's
+    # HepMC3/ layout. conda-forge's hepmc2 provides them: conda-forge's
+    # pythia8 (hep-forge's pythia points at it) already pulls it into every
+    # environment, so hep-forge no longer builds a HepMC2 of its own.
     - lhapdf
-    - hepmc 2.06.*
+    - hepmc2 2.06.*
   run:
     - lhapdf
-    - hepmc 2.06.*
+    - hepmc2 2.06.*
 
 test:
   requires:
     - lhapdf
-    - hepmc 2.06.*
+    - hepmc2 2.06.*
   commands:
     - test -f $PREFIX/bin/Sherpa
     - test -f $PREFIX/bin/Sherpa-config
